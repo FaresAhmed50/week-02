@@ -3,6 +3,7 @@ import { Search } from '../components/search'
 import { TaskStatusList } from '../components/taskStatusList'
 import { tasks as TasksData } from '../data/tasks'
 import {useState} from "react";
+import {TaskModal} from "../components/taskModal.jsx";
 
 export const Tasks = () => {
 
@@ -11,6 +12,8 @@ export const Tasks = () => {
     const [tasks , setTasks] = useState(TasksData);
     const [search , setSearch] = useState('');
     const [filter , setFilter] = useState('Created');
+    const [isModalOpen , setIsModalOpen] = useState(false);
+
 
     const searchedTasks = tasks.filter((task) => {
         return (
@@ -33,6 +36,12 @@ export const Tasks = () => {
                     <p className="tasks-header__date">Friday, November 27</p>
                     <h1 id="page-title">My tasks</h1>
                     <p>Keep the important work in view and make steady progress.</p>
+
+                    <div>
+                        <button onClick={() => setIsModalOpen(true)} type="button">
+                            create new task
+                        </button>
+                    </div>
                 </header>
 
                 <div className="tasks-controls">
@@ -49,6 +58,8 @@ export const Tasks = () => {
                     <TaskStatusList tasks={filteredTasks} />
                 </section>
             </section>
+
+            <TaskModal status={isModalOpen} onchange={setIsModalOpen} ontaskchange={setTasks} />
         </main>
     )
 }

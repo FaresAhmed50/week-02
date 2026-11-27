@@ -32,6 +32,7 @@ export const TaskCard = ({
 
             <div className="task-card__actions" role="group" aria-label={`Actions for ${title}`}>
                 <button type="button">Edit</button>
+                <button className="task-card__complete" type="button">Complete</button>
                 <button className="task-card__delete" type="button">Delete</button>
             </div>
         </article>

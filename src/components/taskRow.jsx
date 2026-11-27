@@ -28,9 +28,29 @@ export const TaskRow = ({ task, statusLabel }) => {
             <time className="task-row__date" dateTime={task.taskDueDate}>
                 {dueDateFormatter.format(new Date(task.taskDueDate))}
             </time>
-            <button className="task-row__edit" type="button" aria-label={`Edit ${task.taskName}`}>
-                Edit
-            </button>
+            <div className="task-row__actions" role="group" aria-label={`Actions for ${task.taskName}`}>
+                <button
+                    className="task-row__action task-row__action--edit"
+                    type="button"
+                    aria-label={`Edit ${task.taskName}`}
+                >
+                    Edit
+                </button>
+                <button
+                    className="task-row__action task-row__action--complete"
+                    type="button"
+                    aria-label={`Complete ${task.taskName}`}
+                >
+                    Complete
+                </button>
+                <button
+                    className="task-row__action task-row__action--delete"
+                    type="button"
+                    aria-label={`Delete ${task.taskName}`}
+                >
+                    Delete
+                </button>
+            </div>
         </article>
     )
 }
