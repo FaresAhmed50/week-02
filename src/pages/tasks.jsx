@@ -55,7 +55,7 @@ export const Tasks = () => {
                         <span>120 items</span>
                     </div>
 
-                    <TaskStatusList tasks={filteredTasks} />
+                    <TaskStatusList tasks={filteredTasks} ontaskchange={setTasks} />
                 </section>
             </section>
 

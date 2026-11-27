@@ -1,8 +1,8 @@
 import { TASK_STATUSES } from '../data/tasks'
 import { TaskRow } from './taskRow'
 
-export const TaskStatusList = ({ tasks }) => {
-    
+export const TaskStatusList = ({ tasks , ontaskchange }) => {
+
     return (
         <div className="status-list">
             <div className="task-table-heading" aria-hidden="true">
@@ -32,7 +32,7 @@ export const TaskStatusList = ({ tasks }) => {
 
                         <div className="status-group__rows">
                             {statusTasks.map((task) => (
-                                <TaskRow key={task.id} task={task} statusLabel={status.label} />
+                                <TaskRow key={task.id} task={task} statusLabel={status.label} ontaskchange={ontaskchange} />
                             ))}
                         </div>
                     </section>

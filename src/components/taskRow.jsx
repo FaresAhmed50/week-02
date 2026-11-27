@@ -3,9 +3,23 @@ const dueDateFormatter = new Intl.DateTimeFormat('en', {
     day: 'numeric',
 })
 
-export const TaskRow = ({ task, statusLabel }) => {
+export const TaskRow = ({ task, statusLabel , ontaskchange}) => {
 
 
+    function onComplete(taskId) {
+        ontaskchange((prev) => {
+            return prev.map((task) => {
+                if (task.id === taskId) {
+                    return {
+                        ...task,
+                        status: 'done',
+                    }
+                }
+
+                return task
+            })
+        })
+    }
 
     return (
         <article className="task-row" aria-label={`${task.taskName}, ${statusLabel}`}>
@@ -40,6 +54,7 @@ export const TaskRow = ({ task, statusLabel }) => {
                     className="task-row__action task-row__action--complete"
                     type="button"
                     aria-label={`Complete ${task.taskName}`}
+                    onClick={() => onComplete(task.id)}
                 >
                     Complete
                 </button>
