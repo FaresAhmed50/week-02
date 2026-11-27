@@ -1,0 +1,54 @@
+import { Filter } from '../components/filter'
+import { Search } from '../components/search'
+import { TaskStatusList } from '../components/taskStatusList'
+import { tasks as TasksData } from '../data/tasks'
+import {useState} from "react";
+
+export const Tasks = () => {
+
+    console.log("tasks page rendered")
+
+    const [tasks , setTasks] = useState(TasksData);
+    const [search , setSearch] = useState('');
+    const [filter , setFilter] = useState('Created');
+
+    const searchedTasks = tasks.filter((task) => {
+        return (
+            task.taskName.toLowerCase().includes(search.toLowerCase()) ||
+            task.taskDescription.toLowerCase().includes(search.toLowerCase())
+        )
+    });
+
+    const filteredTasks = searchedTasks.filter((task) => {
+      return (
+             filter === 'All' || task.status.toLowerCase().includes(filter.toLowerCase())
+      )
+    })
+
+
+    return (
+        <main className="tasks-page">
+            <section className="tasks-shell" aria-labelledby="page-title">
+                <header className="tasks-header">
+                    <p className="tasks-header__date">Friday, November 27</p>
+                    <h1 id="page-title">My tasks</h1>
+                    <p>Keep the important work in view and make steady progress.</p>
+                </header>
+
+                <div className="tasks-controls">
+                    <Search value={search} onchange={setSearch}/>
+                    <Filter tasks={searchedTasks} value={filter} onchange={setFilter}/>
+                </div>
+
+                <section className="tasks-list" aria-labelledby="tasks-list-title">
+                    <div className="tasks-list__heading">
+                        <h2 id="tasks-list-title">All tasks</h2>
+                        <span>120 items</span>
+                    </div>
+
+                    <TaskStatusList tasks={filteredTasks} />
+                </section>
+            </section>
+        </main>
+    )
+}

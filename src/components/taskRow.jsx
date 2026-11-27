@@ -1,0 +1,36 @@
+const dueDateFormatter = new Intl.DateTimeFormat('en', {
+    month: 'short',
+    day: 'numeric',
+})
+
+export const TaskRow = ({ task, statusLabel }) => {
+
+
+
+    return (
+        <article className="task-row" aria-label={`${task.taskName}, ${statusLabel}`}>
+            <div className="task-row__name">
+                <span
+                    className={`task-row__status task-row__status--${task.status}`}
+                    aria-label={statusLabel}
+                    role="img"
+                />
+                <div>
+                    <h3>{task.taskName}</h3>
+                    <span>{task.id}</span>
+                </div>
+            </div>
+
+            <span className="task-row__category">{task.category}</span>
+            <span className={`task-row__priority task-row__priority--${task.priority}`}>
+                {task.priority}
+            </span>
+            <time className="task-row__date" dateTime={task.taskDueDate}>
+                {dueDateFormatter.format(new Date(task.taskDueDate))}
+            </time>
+            <button className="task-row__edit" type="button" aria-label={`Edit ${task.taskName}`}>
+                Edit
+            </button>
+        </article>
+    )
+}
