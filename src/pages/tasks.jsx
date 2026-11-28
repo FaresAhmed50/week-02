@@ -2,17 +2,30 @@ import { Filter } from '../components/filter'
 import { Search } from '../components/search'
 import { TaskStatusList } from '../components/taskStatusList'
 import { tasks as TasksData } from '../data/tasks'
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {TaskModal} from "../components/taskModal.jsx";
 
 export const Tasks = () => {
 
     console.log("tasks page rendered")
 
-    const [tasks , setTasks] = useState(TasksData);
+    const [tasks , setTasks] = useState(() => {
+        try {
+            console.log("from local storage");
+            const savedTasks = localStorage.getItem("TasksData");
+            return savedTasks ? JSON.parse(savedTasks) : TasksData
+        } catch (e) {
+            console.log("error while parsing tasks from local storage", e);
+            return TasksData
+        }
+    });
     const [search , setSearch] = useState('');
     const [filter , setFilter] = useState('Created');
     const [isModalOpen , setIsModalOpen] = useState(false);
+
+    useEffect(() => {
+        localStorage.setItem("TasksData", JSON.stringify(tasks))
+    }, [tasks]);
 
 
     const searchedTasks = tasks.filter((task) => {
