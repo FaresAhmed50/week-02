@@ -21,6 +21,14 @@ export const TaskRow = ({ task, statusLabel , ontaskchange}) => {
         })
     }
 
+    function onDelete(taskId) {
+        ontaskchange((prev) => {
+            return prev.filter((task) => {
+                return task.id !== taskId
+            })
+        })
+    }
+
     return (
         <article className="task-row" aria-label={`${task.taskName}, ${statusLabel}`}>
             <div className="task-row__name">
@@ -62,6 +70,7 @@ export const TaskRow = ({ task, statusLabel , ontaskchange}) => {
                     className="task-row__action task-row__action--delete"
                     type="button"
                     aria-label={`Delete ${task.taskName}`}
+                    onClick={() => onDelete(task.id)}
                 >
                     Delete
                 </button>
