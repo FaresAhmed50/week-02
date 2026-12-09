@@ -2,18 +2,10 @@ import './App.css'
 import {useWeather} from "./hooks/use-weather.jsx";
 import {SearchInput} from "./components/search-input.jsx";
 import {Home} from "./pages/home.jsx";
-import {Suspense} from "react";
 
 function App() {
 
   const {data , status  , location , setlocation} = useWeather();
-
-  console.log(data);
-  console.log(status);
-  console.log(location)
-
-
-
 
   return (
     <div className="weather-app">

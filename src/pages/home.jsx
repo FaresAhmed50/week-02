@@ -1,13 +1,10 @@
-import {Suspense} from "react";
+import {WeatherDisplay} from "../components/weather-display.jsx";
+
 
 export const Home = ({weatherData, status, location}) => {
     return (
         <>
-            <Suspense fallback={<p>Loading weather data...</p>}>
-                <WeatherDisplay weatherData={weatherData} status={status} location={location}/>
-            </Suspense>
+            <WeatherDisplay weatherData={weatherData} status={status} location={location}/>
         </>
     )
 }
-
-import {WeatherDisplay} from "../components/weather-display.jsx";

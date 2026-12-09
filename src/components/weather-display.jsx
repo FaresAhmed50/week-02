@@ -7,9 +7,6 @@ import {CityWeatherDetails} from "./city-weather-details.jsx";
 
 export function WeatherDisplay({weatherData, status, location}) {
 
-    if (!location && weatherData?.error && status !== 'loading') {
-        return <WeatherState status="idle" />;
-    }
 
     if (status === 'loading' || status === 'error' || weatherData?.error || !weatherData?.current) {
         return <WeatherState status={status} error={weatherData?.error} location={location} />;
